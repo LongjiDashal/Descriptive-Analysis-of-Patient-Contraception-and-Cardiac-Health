@@ -1,0 +1,2822 @@
+# The descriptive Statistics of Contraception
+# Importing the csv.data
+
+library(readr)
+contra <- read_csv("C:/Users/Moses Longji Dashal/Desktop/Prof BODE Thomas/contra.csv")
+View(contra)
+
+# Printing the first 6 rows
+print(head(contra))
+
+# Histogram of the Age distribution
+library(ggplot2)
+ggplot(contra, aes(x = age.at.enrolment)) +
+  geom_histogram(binwidth = 2, fill = "blue", color = "red", alpha = 0.8) +
+  labs(title = "Age Distribution", x = "Age", y = "Frequency")
+
+
+# Bar plot by Gender
+ggplot(contra, aes(x = GENDER, fill = GENDER)) +
+  geom_bar(position = "dodge") +
+  labs(title = "Distribution by Gender", x = "Gender", y = "Count") +
+  theme_minimal()
+
+# Box plot by age and Gender
+ggplot(contra, aes(x = GENDER, y = age.at.enrolment, fill = GENDER)) +
+  geom_boxplot() +
+  labs(title = "Age Distribution by Gender", x = "Gender", y = "Age") +
+  theme_minimal()
+
+
+# Father's Education Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(Father_Edu = `Father's level of education (Legal Guardian)`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(Father_Edu) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = Father_Edu, y = percent, fill = Father_Edu)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Father's Education Distribution", x = "Education Level", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+# Mother's Education Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(Mother_Edu = `Mother's level of education (Legal Guardian)`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(Mother_Edu) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = Mother_Edu, y = percent, fill = Mother_Edu)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Mother's Education Distribution", x = "Education Level", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+# Marital Status Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Patient's Marital Status`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Parent's Marital status Distribution", x = "Status", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Patient's Live with Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Patient lives with`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Parent's live with", x = "Status", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+
+# Name of Center Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Centre Name`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Centers Distribution", x = "Center Name", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+
+# Enrollment Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Place of enrolment`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Enrolment Distribution", x = "Place of Enrolement", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Child Bearing Age Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`has patient attained menarche/Is she of child bearing age?`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Child Bearing Age Distribution", x = "Child Bearing Age Status", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Contraception Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Is the patient on contraception?`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Contraception Distribution ", x = "Contraception Status", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+
+# Pregnancy Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Has the patient been pregnant before?`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Pregnancy Distribution (Ever been Pregnant?)", x = "Pregnancy Status", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Miscarriage Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Number of miscarriages`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Miscarriage (Number)", x = "Status", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Still Birth Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Number of stillbirths`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Still Birth (Number)", x = "Status", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Live Birth Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Number of livebirths`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Live Birth (Number)", x = "Status", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Surviving Children Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Number of surviving children`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Surviving Children Distribution", x = "Status", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Religion Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$Religion)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Religious Group Distribution", x = "Religious Group", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Referring Hospital Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Referring hospital/clinic`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Referring Hospital  Distribution", x = "Hospital", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Referring Hospital Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Referring hospital/clinic`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Referring Hospital  Distribution", x = "Hospital", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# School Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Current school class of child`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Child School  Distribution", x = "School", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Level of Education Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Patient's level of education`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Patient's level of Education", x = "School", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+
+# Occupation Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Patient's Occupation`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Patient's Occupation", x = "Occupation", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+
+# Pulse Rythm
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Pulse Rhythm`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Pulse Rythm", x = "Pulse Rythm", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+# Symptoms Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$Symptoms)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "PAtient's sSymptoms", x = "Symptoms", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+# NYH Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`NYHA Class`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "NYH Distribution", x = "NYH", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Medical History Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Past Medical History`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Medical History Distribution", x = "Medical History", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+
+# Number of Diuretics the Patient is on
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Number of diuretics patient is on`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Number of Diuretics the Patient is on", x = "Number", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+# Angiotensin Receptor Blockers
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`drug name (angiotensin receptor blockers)`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Angiotensin Receptor Blockers", x = "Drug Name", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Beta Blockers Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`drug name (beta blockers)`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Beta Blockers Distribution", x = "Drug Name", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Beta Blockers Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`frequency of beta blockers`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Frequency of Beta Blockers", x = "Drug Name", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Dosage of anti platelet agents Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`dosage of anti platelet agents`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Dosage of anti platelet agents", x = "Antiplatelet Agents", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Dosage Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$Dose)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Dosage Distribution", x = "Dose", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+# Number of injections Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Number of injections in last 12 months`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Number of injections Distribution (Last 12 Months)", x = "Number", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Frequency of anti platelet agents Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`specify frequency of anti platelet agents`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Frequency of anti platelet agents Distribution", x = "Antiplatelet Agents", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Mitral Stenosis MVA Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Mitral Stenosis MVA`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Mitral Stenosis MVA Distribution", x = "Mitral Stenosis Level", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+
+# Mitral Stenosis Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Mitral stenosis...119`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Mitral Stenosis Distribution", x = "Level", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+# Aortic Regurgitation End Diastolic Gradient Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Aortic Regurgitation End Diastolic Gradient`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Aortic Regurgitation End Diastolic Gradient", x = "Level", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Aortic Stenosis Gradient Peak Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Aortic Stenosis Gradient Peak`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Aortic Stenosis Gradient Peak", x = "Level", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Tricuspid regurgitation Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Tricuspid regurgitation`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Tricuspid regurgitation", x = "Level", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Tricuspid Regurgitation Peak Gradient Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Tricuspid Regurgitation Peak Gradient`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Tricuspid Regurgitation Peak Gradient", x = "Level", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+# Tricuspid stenosis Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Tricuspid stenosis...123`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Tricuspid stenosis (Normal)", x = "Level", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+# pulmonary hypertension RVSP Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`pulmonary hypertension RVSP`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Pulmonary hypertension RVSP", x = "Level", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+# Pulmonary regurgitation Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Pulmonary regurgitation`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Pulmonary regurgitation", x = "Level", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+
+# Pulmonary stenosis Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Pulmonary stenosis...125`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Pulmonary stenosis", x = "Level", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Clinical evidence of PHT Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Clinical evidence of PHT`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Clinical evidence of PHT", x = "Level", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+# Evidence of infective endocarditis Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Evidence of infective endocarditis`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Evidence of infective endocarditis", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Congestive heart failure Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Congestive heart failure`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Congestive heart failure", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Acute rheumatic fever Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Acute rheumatic fever`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Acute rheumatic fever", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# ECG Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$ecg...130)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "ECG Responses", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Other dysrythmia Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Other dysrythmia (specify)`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Other dysrythmia (Specify)", x = "dysrythmia", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# chamber hypertrophy or enlargement Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`chamber hypertrophy or enlargement`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Chamber hypertrophy or enlargement", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# chamber hypertrophy or enlargement/LA Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`chamber hypertrophy or enlargement/LA`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "chamber hypertrophy or enlargement/LA", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# CXR findings (last 12 months acceptable)/Cardiomegaly Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`CXR findings (last 12 months acceptable)/Cardiomegaly`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "CXR findings (last 12 months acceptable)/Cardiomegaly", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# CXR findings (last 12 months acceptable)/Pleural Effusion Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`CXR findings (last 12 months acceptable)/Pleural Effusion`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "CXR findings (last 12 months acceptable)/Pleural Effusion", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# CXR findings (last 12 months acceptable)/Pulmonary Oedema Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`CXR findings (last 12 months acceptable)/Pulmonary Oedema`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "CXR findings (last 12 months acceptable)/Pulmonary Oedema", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Prosthetic valve Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Prosthetic valve`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Prosthetic valve Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Previous annuloplasty or valve repair/mitral Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Previous annuloplasty or valve repair/mitral`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Previous annuloplasty or valve repair/mitral Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Mitral/Thickening Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Mitral/Thickening`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Mitral/Thickening Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Mitral/Calcification Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Mitral/Calcification`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Mitral/Calcification Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+# Mitral/Normal Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Mitral/Normal`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Mitral/Normal Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Mitral/Vegetations Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Mitral/Vegetations`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Mitral/Vegetations Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Aortic/Thickening Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Aortic/Thickening`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Aortic/Thickening Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Aortic/Normal Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Aortic/Normal`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Aortic/Normal Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Aortic/Calcification Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Aortic/Calcification`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Aortic/Calcification Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+
+# Aortic/Vegetations Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Aortic/Vegetations`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Aortic/Vegetations Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+
+# Tricuspid/Normal Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Tricuspid/Normal`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Tricuspid/Normal Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+
+# Tricuspid/Thickening Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Tricuspid/Thickening`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Tricuspid/Thickening Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+
+# Tricuspid/Calcification Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Tricuspid/Calcification`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Tricuspid/Calcification", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Pulmonary hypertension RVSP Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`pulmonary hypertension RVSP`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Pulmonary hypertension RVSP Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Pulmonary/Calcification Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Pulmonary/Calcification`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Pulmonary/Calcification Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+# Pulmonary/Vegetations Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Pulmonary/Vegetations`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Pulmonary/Vegetations Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+
+# Mitral stenosis Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Mitral stenosis...119`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Mitral stenosis Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Mitral/Thickening Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Mitral/Thickening`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Mitral/Thickening Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+# Mitral/Calcification Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Mitral/Calcification`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Mitral/Calcification Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Mitral/Vegetations Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Mitral/Vegetations`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Mitral/Vegetations Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Mitral Stenosis MVA Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Mitral Stenosis MVA`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Mitral Stenosis MVA Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Mitral Stenosis MVA Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Mitral Stenosis MVA`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Mitral Stenosis MVA Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Aortic regurgitation Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Aortic regurgitation...120`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Aortic regurgitation Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Aortic Regurgitation End Diastolic Gradient Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Aortic Regurgitation End Diastolic Gradient`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Aortic Regurgitation End Diastolic Gradient Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Aortic Stenosis Gradient Peak Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Aortic Stenosis Gradient Peak`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Aortic Stenosis Gradient Peak Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Tricuspid Regurgitation Peak Gradient Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Tricuspid Regurgitation Peak Gradient`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Tricuspid Regurgitation Peak Gradient Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+# Tricuspid Stenosis Mean Gradient Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Tricuspid Stenosis Mean Gradient`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Tricuspid Stenosis Mean Gradient Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Pulmonary Regurgitation End Diastolic Gradient Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Pulmonary Regurgitation End Diastolic Gradient`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Pulmonary Regurgitation End Diastolic Gradient", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+# spontaneous echo contrast location Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`spontaneous echo contrast location`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "spontaneous echo contrast location Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+# pericardial effusion size Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`pericardial effusion size`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Pericardial effusion size Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# left atrial thrombus size Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`left atrial thrombus size`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "left atrial thrombus size Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Typical RHD echo findings/calcification Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Typical RHD echo findings/calcification`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Typical RHD echo findings/calcification Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+
+# Typical RHD echo findings/excessive leaflet motion Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Typical RHD echo findings/excessive leaflet motion`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Typical RHD echo findings/excessive leaflet motion Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+#Typical RHD echo findings/nodules Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Typical RHD echo findings/nodules`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Typical RHD echo findings/nodules Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+
+#Typical RHD echo findings/vegetations Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Typical RHD echo findings/vegetations`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Typical RHD echo findings/vegetations Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+#Typical RHD echo findings/significant regurgitation of 1 or more valves Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Typical RHD echo findings/significant regurgitation of 1 or more valves`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Typical RHD echo findings/significant regurgitation of 1 or more valves Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+#Significant regurgitation in mitral valve/jet length >2cm Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Significant regurgitation in mitral valve/jet length >2cm`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Significant regurgitation in mitral valve/jet length >2cm Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+#Significant regurgitation in mitral valve/jet length >1cm Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Significant regurgitation in pulmonary valve/jet length >1cm`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Significant regurgitation in mitral valve/jet length >1cm Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Significant regurgitation in mitral valve/Doppler velocity >3m/s Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Significant regurgitation in mitral valve/Doppler velocity >3m/s`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Significant regurgitation in mitral valve/Doppler velocity >3m/s Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Siginificant Regurgitaion Valves Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Siginificant Regurgitaion Valves`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Siginificant Regurgitaion Valves Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Significant regurgitation in pulmonary valve/seen in >1 view Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$`Significant regurgitation in pulmonary valve/seen in >1 view`)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Significant regurgitation in pulmonary valve/seen in >1 view Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+# Significant regurgitation in pulmonary valve/seen in >1 view Distribution
+library(dplyr)
+library(ggplot2)
+
+# Replace long variable name with a shorter alias for convenience
+contra <- contra %>%
+  mutate(status = contra$sig)
+
+# Calculate percentages
+edu_percent <- contra %>%
+  group_by(status) %>%
+  summarise(n = n()) %>%
+  mutate(percent = n / sum(n) * 100)
+
+# Plot
+ggplot(edu_percent, aes(x = status, y = percent, fill = status)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = sprintf("%.1f%%", percent)), vjust = -0.2, size = 3) +
+  labs(title = "Significant regurgitation in pulmonary valve/seen in >1 view Distribution", x = "Response", y = "Percentage") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1, size = 10), # Spread out labels
+    legend.position = "none" # Remove redundant legend
+  )
+
+
+
+
+
+
+# --- Run your summary stats code first ---
+library(dplyr)
+library(tidyr)
+library(gt)
+
+# Assume 'data' is loaded and variable cleaning as in previous code
+
+# 1. Clean names & select variables
+vars <- c(
+  "age.at.enrolment", "Number of previous pregnancies", "Number of livebirths", "Pulse Rate",
+  "Systolic", "Diastolic", "Weight", "Height", "bmi", "ventricular rate", "Rhythm",
+  "Mitral Stenosis Mean Gradient", "Aortic regurgitation", "Aortic stenosis",
+  "Tricuspid stenosis", "Pulmonary stenosis", "other echo findings (specify)", "LVIDs",
+  "EF", "FS", "LA", "Ao", "la.ao.ratio", "LA:Ao ratio is ${la.ao.ratio}"
+)
+clean_names <- function(x) x %>% tolower() %>% gsub("[ .\\(\\)\\{\\}_:]+", "", .)
+names(data) <- clean_names(names(data))
+vars_clean <- clean_names(vars)
+vars_present <- names(data)[names(data) %in% vars_clean]
+data_sub <- data[, vars_present, drop = FALSE]
+data_sub <- data_sub %>% mutate(across(everything(), as.numeric))
+
+# 2. Summary stats
+summary_stats <- data_sub %>%
+  summarise(across(
+    everything(),
+    list(
+      Mean = ~mean(., na.rm=TRUE),
+      Median = ~median(., na.rm=TRUE),
+      SD = ~sd(., na.rm=TRUE),
+      Min = ~min(., na.rm=TRUE),
+      Max = ~max(., na.rm=TRUE)
+    ),
+    .names = "{.col}_{.fn}"
+  ))
+
+# 3. Tidy up
+summary_stats_t <- as.data.frame(t(summary_stats))
+colnames(summary_stats_t) <- "Value"
+summary_stats_t$Variable <- rownames(summary_stats_t)
+rownames(summary_stats_t) <- NULL
+summary_stats_t <- summary_stats_t %>%
+  separate(Variable, into = c("Variable", "Statistic"), sep = "_(?=[^_]+$)")
+summary_stats_t <- summary_stats_t[, c("Variable", "Statistic", "Value")]
+
+# 4. Make pretty table with gt
+summary_stats_t %>%
+  tidyr::pivot_wider(names_from = Statistic, values_from = Value) %>%
+  gt(rowname_col = "Variable") %>%
+  tab_header(
+    title = md("**Summary Statistics for Cardiac/Echo Measures**")
+  ) %>%
+  fmt_number(
+    columns = where(is.numeric),
+    decimals = 2
+  ) %>%
+  cols_label(
+    Mean = "Mean",
+    Median = "Median",
+    SD = "Std Dev",
+    Min = "Min",
+    Max = "Max"
+  ) %>%
+  tab_options(
+    table.font.size = px(14),
+    heading.align = "center",
+    data_row.padding = px(4)
+  )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Descriptive Analysis
+
+# Compute the mean value
+mean = mean(contra$age.at.enrolment)
+print(mean)
+
+
+# Compute the median value
+median = median(contra$age.at.enrolment)
+print(median)
+
+# Import the library
+
+library(modeest)
+# Compute the mode value
+mode = mfv(contra$age.at.enrolment)
+print(mode)
+
+
+mode_value <- mfv(contra$age.at.enrolment)[1]
+print(mode_value)
+
+
+# Calculate the maximum
+max = max(contra$age.at.enrolment)
+# Calculate the minimum
+min = min(contra$age.at.enrolment)
+# Calculate the range
+range = max - min
+
+cat("Range is:\n")
+print(range)
+
+# Alternate method to get min and max
+r = range(contra$age.at.enrolment)
+print(r)
+
+
+# Calculating variance
+variance = var(contra$age.at.enrolment)
+print(variance)
+
+
+# Calculating Standard deviation
+std = sd(contra$age.at.enrolment)
+print(std)
+
+
+# Quartiles
+quartiles = quantile(contra$age.at.enrolment)
+print(quartiles)
+
+
+# Calculating IQR
+IQR = IQR(contra$age.at.enrolment)
+print(IQR)
+
+
+summary = summary(contra$age.at.enrolment)
+print(summary)
+
+
+summary = summary(contra)
+print(summary)
